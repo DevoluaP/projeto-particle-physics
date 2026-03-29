@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Particle Physics</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div class="ui">
+      <div class="ui-card">
+        <div class="ui-title">System Stats</div>
+        <div class="stat-row">
+          Particles <span class="stat-val" id="statCount">0</span>
+        </div>
+        <div class="stat-row">
+          FPS <span class="stat-val" id="statFps">0</span>
+        </div>
+        <div class="stat-row">
+          Forces <span class="stat-val" id="statForces">0</span>
+        </div>
+        <div class="stat-row">
+          Connections <span class="stat-val" id="statConn">0</span>
+        </div>
+      </div>
+      <div class="ui-card">
+        <div class="ui-title">Controls</div>
+        <div class="ctrl-row">
+          <div class="ctrl-lbl">
+            <span>Gravity</span><span id="gv">0.05</span>
+          </div>
+          <input
+            class="slider"
+            id="gravSlider"
+            type="range"
+            min="-0.2"
+            max="0.3"
+            step="0.01"
+            value="0.05"
+            oninput="
+              gravity = +this.value;
+              document.getElementById('gv').textContent = this.value;
+            "
+          />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-lbl">
+            <span>Particle Count</span><span id="pcv">200</span>
+          </div>
+          <input
+            class="slider"
+            id="countSlider"
+            type="range"
+            min="50"
+            max="500"
+            step="10"
+            value="200"
+            oninput="setCount(+this.value)"
+          />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-lbl">
+            <span>Connection Dist</span><span id="cdv">120</span>
+          </div>
+          <input
+            class="slider"
+            id="distSlider"
+            type="range"
+            min="40"
+            max="250"
+            step="5"
+            value="120"
+            oninput="
+              connDist = +this.value;
+              document.getElementById('cdv').textContent = this.value;
+            "
+          />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-lbl">
+            <span>Speed</span><span id="spv">1.0</span>
+          </div>
+          <input
+            class="slider"
+            id="speedSlider"
+            type="range"
+            min="0.1"
+            max="4"
+            step="0.1"
+            value="1"
+            oninput="
+              speed = +this.value;
+              document.getElementById('spv').textContent = this.value;
+            "
+          />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-lbl">
+            <span>Friction</span><span id="frv">0.98</span>
+          </div>
+          <input
+            class="slider"
+            id="fricSlider"
+            type="range"
+            min="0.9"
+            max="1.0"
+            step="0.005"
+            value="0.98"
+            oninput="
+              friction = +this.value;
+              document.getElementById('frv').textContent = this.value;
+            "
+          />
+        </div>
+      </div>
+      <div class="ui-card">
+        <div class="ui-title">Mode</div>
+        <div class="btn-row">
+          <div class="ui-btn active" onclick="setMode(this, 'network')">
+            Network
+          </div>
+          <div class="ui-btn" onclick="setMode(this, 'orbit')">Orbit</div>
+          <div class="ui-btn" onclick="setMode(this, 'explode')">Explode</div>
+          <div class="ui-btn" onclick="setMode(this, 'vortex')">Vortex</div>
+        </div>
+        <div class="ui-title" style="margin-top: 10px">Color</div>
+        <div class="btn-row">
+          <div class="ui-btn active" onclick="setColor(this, 'cyan')">Cyan</div>
+          <div class="ui-btn" onclick="setColor(this, 'fire')">Fire</div>
+          <div class="ui-btn" onclick="setColor(this, 'aurora')">Aurora</div>
+          <div class="ui-btn" onclick="setColor(this, 'gold')">Gold</div>
+        </div>
+        <div class="ui-title" style="margin-top: 10px">Actions</div>
+        <div class="btn-row">
+          <div class="ui-btn" onclick="burst()">Burst</div>
+          <div class="ui-btn" onclick="scatter()">Scatter</div>
+          <div class="ui-btn" onclick="attract()">Attract</div>
+          <div class="ui-btn" onclick="reset()">Reset</div>
+        </div>
+      </div>
+    </div>
+    <div class="mode-indicator">
+      Click to repel &nbsp;|&nbsp; Right click to attract &nbsp;|&nbsp; Drag to
+      create force field
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
